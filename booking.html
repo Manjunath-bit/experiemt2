@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Book a Ride — GLIDEPATH Chauffeur</title>
+<meta name="description" content="Reserve a GLIDEPATH airport transfer or hourly chauffeur. Pick your date, time, flight number and vehicle class — confirmed in minutes." />
+<link rel="canonical" href="https://glidepath.example/booking.html" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<div class="loader" data-loader>
+  <svg class="loader-mark" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="var(--accent)" stroke-width="1.4"/><path d="M8 22 L23 9" stroke="var(--beacon)" stroke-width="2" stroke-linecap="round"/><circle cx="8" cy="22" r="2" fill="var(--accent)"/><rect x="21" y="7" width="4" height="4" fill="var(--beacon)"/></svg>
+  <span class="loader-label">Opening the booking desk</span>
+</div>
+
+<header class="nav">
+  <div class="container">
+    <a href="index.html" class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="var(--accent)" stroke-width="1.4"/><path d="M8 22 L23 9" stroke="var(--beacon)" stroke-width="2" stroke-linecap="round"/><circle cx="8" cy="22" r="2" fill="var(--accent)"/><rect x="21" y="7" width="4" height="4" fill="var(--beacon)"/></svg>
+      <span>GLIDEPATH<small>CHAUFFEUR &amp; TRANSFERS</small></span>
+    </a>
+    <nav class="nav-links" data-nav-links>
+      <a href="index.html">Home</a>
+      <a href="fleet.html">Fleet</a>
+      <a href="booking.html" aria-current="page">Book a Ride</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-toggle" data-theme-toggle aria-label="Toggle dark and light mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.5A8.5 8.5 0 1 1 11.5 3a7 7 0 0 0 9.5 9.5z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a href="booking.html" class="btn btn-primary btn-sm">Book Now</a>
+      <button class="nav-toggle" data-nav-toggle aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Reserve</span>
+      <h1>Tell us the flight. We'll be at the gate.</h1>
+      <p>Confirmed in minutes, with a named chauffeur and vehicle sent to you the evening before travel.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="booking-layout">
+
+        <div class="booking-panel glass" data-reveal>
+          <form id="booking-form" novalidate>
+            <div class="trip-toggle" style="margin-bottom:1.6rem">
+              <label><input type="radio" name="trip-type" value="one-way" checked /><span>One-way</span></label>
+              <label><input type="radio" name="trip-type" value="round-trip" /><span>Round-trip</span></label>
+              <label><input type="radio" name="trip-type" value="hourly" /><span>Hourly hire</span></label>
+            </div>
+
+            <div class="form-grid">
+              <div class="field full">
+                <label for="pickup">Pickup location</label>
+                <input type="text" id="pickup" name="pickup" placeholder="e.g. Kempegowda International Airport (BLR)" required />
+              </div>
+              <div class="field full">
+                <label for="dropoff">Drop-off location</label>
+                <input type="text" id="dropoff" name="dropoff" placeholder="e.g. Indiranagar, Bengaluru" required />
+              </div>
+              <div class="field">
+                <label for="date">Date</label>
+                <input type="date" id="date" name="date" required />
+              </div>
+              <div class="field">
+                <label for="time">Pickup time</label>
+                <input type="time" id="time" name="time" required />
+              </div>
+              <div class="field">
+                <label for="flight">Flight number (optional)</label>
+                <input type="text" id="flight" name="flight" placeholder="e.g. AI 505" />
+              </div>
+              <div class="field">
+                <label for="passengers">Passengers</label>
+                <select id="passengers" name="passengers">
+                  <option>1</option><option>2</option><option>3</option><option>4</option>
+                  <option>5</option><option>6+</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="vehicle">Vehicle class</label>
+                <select id="vehicle" name="vehicle">
+                  <option>The Sovereign — Executive Sedan</option>
+                  <option>The Regent — Executive SUV</option>
+                  <option>The Envoy — First-Class Van</option>
+                  <option>The Retainer — Hourly Hire</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="name">Full name</label>
+                <input type="text" id="name" name="name" required />
+              </div>
+              <div class="field">
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" name="phone" required />
+              </div>
+              <div class="field full">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required />
+              </div>
+              <div class="field full">
+                <label for="notes">Notes for your chauffeur (optional)</label>
+                <textarea id="notes" name="notes" placeholder="Extra luggage, child seat, meeting point signage name, etc."></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" style="margin-top:1.6rem">Confirm reservation</button>
+            <p class="form-note" style="margin-top:0.9rem">By booking you agree to our cancellation policy: free up to 2 hours before pickup.</p>
+            <div class="form-success" id="booking-success">Thank you — your reservation request is in. A confirmation with your chauffeur's details will follow by email and SMS shortly.</div>
+          </form>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:1.6rem">
+          <div class="side-card glass" data-reveal>
+            <h4>Why book direct</h4>
+            <ul class="side-list">
+              <li><span>Booking fee</span><b>₹0</b></li>
+              <li><span>Cancellation window</span><b>2 hrs free</b></li>
+              <li><span>Flight delay buffer</span><b>Automatic</b></li>
+              <li><span>Payment</span><b>Card or invoice</b></li>
+            </ul>
+          </div>
+          <div class="side-card glass" data-reveal style="padding:0;overflow:hidden">
+            <iframe class="map-frame" style="border-radius:0" loading="lazy" allowfullscreen
+              src="https://www.google.com/maps?q=Kempegowda+International+Airport+Bengaluru&output=embed"
+              title="GLIDEPATH service area map">
+            </iframe>
+          </div>
+          <div class="side-card glass" data-reveal>
+            <h4>Prefer to talk it through?</h4>
+            <p style="color:var(--text-dim);font-size:0.92rem">Message our dispatch desk on WhatsApp or call directly — both staffed 24/7.</p>
+            <a href="tel:+15551234567" class="btn btn-ghost btn-block btn-sm">Call +1 (555) 123-4567</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand" style="margin-bottom:1rem;display:inline-flex">
+          <svg class="brand-mark" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="var(--accent)" stroke-width="1.4"/><path d="M8 22 L23 9" stroke="var(--beacon)" stroke-width="2" stroke-linecap="round"/><circle cx="8" cy="22" r="2" fill="var(--accent)"/><rect x="21" y="7" width="4" height="4" fill="var(--beacon)"/></svg>
+          <span>GLIDEPATH</span>
+        </a>
+        <p>Private chauffeur and airport transfer service. Fixed fares, flight tracking, a fleet kept to one standard.</p>
+      </div>
+      <div><h5>Explore</h5><ul><li><a href="fleet.html">Our Fleet</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+      <div><h5>Company</h5><ul><li><a href="contact.html">Contact</a></li><li><a href="booking.html">Book a Ride</a></li></ul></div>
+      <div><h5>Reach us</h5><ul><li><a href="tel:+15551234567">+1 (555) 123-4567</a></li><li><a href="mailto:rides@glidepath.example">rides@glidepath.example</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 GLIDEPATH Chauffeur. All rights reserved.</span>
+      <span>Bengaluru, Karnataka</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var form = document.getElementById("booking-form");
+    if (form) window.handleGlidepathForm(form, "#booking-success");
+    var dateInput = document.getElementById("date");
+    if (dateInput) dateInput.min = new Date().toISOString().split("T")[0];
+  });
+</script>
+</body>
+</html>
