@@ -1,0 +1,28 @@
+# OS files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Icon?
+Desktop.ini
+
+# VS Code
+.vscode/
+.vscode-test/
+
+# Editor backups and temp files
+*.swp
+*.swo
+*~
+*.tmp
+*.bak
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Logs
+*.log
+
+# Dependency directories
+node_modules/
